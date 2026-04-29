@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Strength + Show</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+.container {
+background: white;
+padding: 20px;
+border-radius: 10px;
+width: 320px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h3 {
+text-align: center;
+}
+
+.field {
+position: relative;
+}
+
+input[type="password"],
+input[type="text"] {
+width: 100%;
+padding: 10px;
+border: 2px solid #ccc;
+border-radius: 5px;
+margin-top: 10px;
+}
+
+/* Hide text version */
+.text-pass {
+display: none;
+}
+
+/* Toggle show password */
+#toggle:checked ~ .field .password-pass {
+display: none;
+}
+
+#toggle:checked ~ .field .text-pass {
+display: block;
+}
+
+label {
+display: block;
+margin-top: 10px;
+cursor: pointer;
+font-size: 14px;
+}
+
+/* Strength bar */
+.strength {
+height: 10px;
+width: 100%;
+background: #ddd;
+border-radius: 5px;
+margin-top: 10px;
+overflow: hidden;
+}
+
+.strength span {
+display: block;
+height: 100%;
+width: 0%;
+transition: 0.3s;
+}
+
+/* Weak */
+input:placeholder-shown ~ .strength span {
+width: 0%;
+}
+
+input:not(:placeholder-shown) ~ .strength span {
+width: 33%;
+background: red;
+}
+
+/* Medium (>=6 chars) */
+input:valid ~ .strength span {
+width: 66%;
+background: orange;
+}
+
+/* Strong (>=10 chars) */
+input:valid:focus ~ .strength span {
+width: 100%;
+background: green;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h3>Password Checker</h3>
+
+  <input type="checkbox" id="toggle">
+  <label for="toggle">Show Password</label>
+
+  <div class="field">
+    <!-- Password -->
+    <input type="password" class="password-pass" placeholder="Enter password" pattern=".{6,}" required>
+
+```
+<!-- Text version -->
+<input type="text" class="text-pass" placeholder="Enter password" pattern=".{6,}" required>
+
+<!-- Strength bar -->
+<div class="strength">
+  <span></span>
+</div>
+```
+
+  </div>
+
+</div>
+
+</body>
+</html>
+
+
